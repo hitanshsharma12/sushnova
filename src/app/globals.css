@@ -1,26 +1,72 @@
+/* 🌐 Fonts (v4 preferred way) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
+
+
+/* 🎨 Theme Variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #C9A84C;
+  --gold-light: #E8D5A3;
+  --dark: #0D0D0D;
+  --darker: #080808;
+  --cream: #F5F0E8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 🔥 Base styles */
+* {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+/* 🎭 Custom Utility Classes */
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .gold-text {
+    color: var(--gold);
+  }
+
+  .gold-border {
+    border-color: var(--gold);
+  }
+}
+
+/* 💎 Components */
+@layer components {
+  .btn-gold {
+    background: linear-gradient(135deg, #C9A84C, #E8D5A3, #C9A84C);
+    background-size: 200% 200%;
+    color: #0D0D0D;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    animation: shimmer 3s ease infinite;
+  }
+
+  .btn-gold:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(201, 168, 76, 0.4);
+  }
+}
+
+/* ✨ Animation */
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
