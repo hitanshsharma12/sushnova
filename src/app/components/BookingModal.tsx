@@ -32,8 +32,11 @@ export default function BookingModal({ onClose }: { onClose: () => void }) {
 
 Please confirm my booking. Thank you!`;
 
-    const encoded = encodeURIComponent(msg);
-    window.open(`https://wa.me/917018796714?text=${encoded}`, "_blank");
+    const url = `https://wa.me/918894686619?text=${encodeURIComponent(msg)}`;
+
+    // ✅ iOS-safe: window.location.href called synchronously inside click handler
+    // Never use window.open() here — Safari blocks it for booking flows
+    window.location.href = url;
   };
 
   return (
